@@ -99,9 +99,10 @@ class $modify(MyMenuLayer, MenuLayer) {
 		web::openLinkInBrowser("https://gdps.dimisaio.be/");
 	}
 
-	void onMoreGames(CCObject*) {
-		web::openLinkInBrowser("https://gdps.dimisaio.be/moregames.html");
-	} 
+	// We have news now!
+	// void onMoreGames(CCObject*) {
+	// 	web::openLinkInBrowser("https://gdps.dimisaio.be/moregames.html");
+	// } 
 };
 
 // Taken from the SecretLayer6 mod, I'm sorry

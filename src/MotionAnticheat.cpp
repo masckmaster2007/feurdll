@@ -22,7 +22,7 @@ class $modify(PlayLayer) {
 
 // makes main levels always pass the level integrity check
 class $modify(LevelTools) {
-    static bool verifyLevelIntegrity(gd::string p0, int p1) {
+    static bool verifyLevelIntegrity(std::string p0, int p1) {
         //LevelTools::verifyLevelIntegrity(p0, p1);
         return true;
     }
