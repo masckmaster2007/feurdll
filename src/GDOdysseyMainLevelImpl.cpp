@@ -27,14 +27,14 @@ $on_mod(Loaded) {
 
 class $modify(OdysseyLevelTools, LevelTools)
 {
-	$override static gd::string getAudioTitle(int trackID)
+	$override static std::string getAudioTitle(int trackID)
 	{
         std::string tkey = std::to_string(trackID);
         if (!tracks.contains(tkey)) return LevelTools::getAudioTitle(trackID);
         return tracks[tkey]["m_title"].asString().unwrap();
 	}
 
-	$override static gd::string getAudioFileName(int trackID)
+	$override static std::string getAudioFileName(int trackID)
 	{
         std::string tkey = std::to_string(trackID);
         if (!tracks.contains(tkey)) return LevelTools::getAudioFileName(trackID);
@@ -54,25 +54,25 @@ class $modify(OdysseyLevelTools, LevelTools)
         return artist == 0 ? LevelTools::artistForAudio(p0) : artist;
 	}
 
-	$override static gd::string nameForArtist(int p0)
+	$override static std::string nameForArtist(int p0)
 	{
         auto akey = std::to_string(p0);
 
         if (!artists.contains(akey))
             return LevelTools::nameForArtist(p0);
 
-        gd::string artist = artists[akey]["name"].asString().unwrapOr("");
+        std::string artist = artists[akey]["name"].asString().unwrapOr("");
         return artist.empty() ? LevelTools::nameForArtist(p0) : artist;
 	}
 
-	$override static gd::string ngURLForArtist(int p0)
+	$override static std::string ngURLForArtist(int p0)
 	{
         auto akey = std::to_string(p0);
 
         if (!artists.contains(akey))
             return LevelTools::nameForArtist(p0);
 
-        gd::string artist = artists[akey]["link"].asString().unwrapOr("");
+        std::string artist = artists[akey]["link"].asString().unwrapOr("");
         return artist.empty() ? LevelTools::nameForArtist(p0) : artist;
 	}
 
@@ -116,7 +116,7 @@ class $modify(OdysseyLevelTools, LevelTools)
 	// };
 
     static GJGameLevel* coolUpdate(GJGameLevel* level, int levelID, bool loaded) {
-        gd::string lkey = std::to_string(levelID);
+        std::string lkey = std::to_string(levelID);
         level->m_levelName = levels[lkey]["m_levelName"].asString().unwrap();
         level->m_audioTrack = levels[lkey]["m_audioTrack"].asInt().unwrap();
         level->m_stars = levels[lkey]["m_stars"].asInt().unwrap();
@@ -142,7 +142,7 @@ class $modify(OdysseyLevelTools, LevelTools)
 		return level;
 	};
 
-	$override static gd::string urlForAudio(int songID)
+	$override static std::string urlForAudio(int songID)
 	{
         auto tkey = std::to_string(songID);
 

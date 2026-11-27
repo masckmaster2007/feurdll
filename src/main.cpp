@@ -232,7 +232,7 @@ class $modify(CustomEndLevelLayer, EndLevelLayer) {
 // clang-format off
 class $modify ( FMODAudioEngine ) {
   // all music passes through here, some might pass more than once per play which leads to some songs fucking up the fade in (menuLoop)
-  void loadMusic ( gd::string p0, float p1, float p2, float p3, bool p4, int p5, int p6, bool p7 ) {
+  void loadMusic ( std::string p0, float p1, float p2, float p3, bool p4, int p5, int p6, bool p7 ) {
     // there isn't a last playing track or it isn't one we redirected
     if ( gLastPlayedTrack.empty ( ) || ( gLastPlayedTrack != std::string { p0 } && std::string { p0 }.find ( "music-manager\\" ) == std::string::npos ) ) {
       gLastPlayedTrack = p0;
@@ -242,7 +242,7 @@ class $modify ( FMODAudioEngine ) {
   }
   
   // todo; refactor and add support for sfx, should look into 3.0 bindings
-  void playMusic ( gd::string p0, bool p1, float p2, int p3 )
+  void playMusic ( std::string p0, bool p1, float p2, int p3 )
   {
    // there is a last playing track and it is the one we just redirected
    if ( !gLastPlayedTrack.empty ( ) && gLastPlayedTrack == std::string { p0 } )
