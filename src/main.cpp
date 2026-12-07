@@ -55,7 +55,7 @@ class $modify(MyMenuLayer, MenuLayer) {
 		 * https://docs.geode-sdk.org/tutorials/buttons
 		*/
 		auto myButton = CCMenuItemSpriteExtra::create(
-			CCSprite::createWithSpriteFrameName("GJ_gpgBtn_001.png"),
+			CCSprite::create("GJ_gpgBtn_001.png"_spr),
 			this,
 			/**
 			 * Here we use the name we set earlier for our modify class.
@@ -99,10 +99,11 @@ class $modify(MyMenuLayer, MenuLayer) {
 		web::openLinkInBrowser("https://gdps.dimisaio.be/");
 	}
 
-	// We have news now!
-	// void onMoreGames(CCObject*) {
-	// 	web::openLinkInBrowser("https://gdps.dimisaio.be/moregames.html");
-	// } 
+	/* Removed: we have news now!
+	void onMoreGames(CCObject*) {
+		web::openLinkInBrowser("https://gdps.dimisaio.be/moregames.html");
+	}
+	*/
 };
 
 // Taken from the SecretLayer6 mod, I'm sorry

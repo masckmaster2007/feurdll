@@ -1,3 +1,4 @@
+#ifdef _WIN32
 #include <Geode/Geode.hpp>
 #include <Windows.h>
 
@@ -31,3 +32,4 @@ $on_mod(Loaded) {
         tulip::hook::TulipConvention::Default
     );
 }
+#endif
