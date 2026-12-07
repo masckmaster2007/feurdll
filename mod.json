@@ -1,5 +1,5 @@
 {
-	"geode": "6.0.0",
+	"geode": "6.1.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -13,7 +13,8 @@
 	"description": "you have been dinde",
 	"resources": {
 		"sprites": [
-			"resources/dl.png"
+			"resources/dl.png",
+			"resources/GJ_gpgBtn_001.png"
 		]
 	}
 }
