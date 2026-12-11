@@ -1,3 +1,4 @@
+// how would one do this for non-windows...
 #ifdef _WIN32
 #include <Geode/Geode.hpp>
 #include <Windows.h>

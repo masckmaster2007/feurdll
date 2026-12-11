@@ -4,10 +4,17 @@
 #include <Geode/Geode.hpp>
 #include <Geode/utils/web.hpp>
 #include <Geode/utils/casts.hpp>
+#include "GauntletMetadata.hpp"
 /**
  * Brings cocos2d and all Geode namespaces to the current scope.
  */
 using namespace geode::prelude;
+
+
+$on_mod(Loaded) {
+    GauntletMetadataManager::load();
+    GauntletMetadataManager::loadSprites();
+}
 
 /**
  * `$modify` lets you extend and modify GD's classes.
