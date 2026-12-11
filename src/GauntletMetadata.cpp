@@ -1,9 +1,28 @@
+
 #include "GauntletMetadata.hpp"
 
 using namespace geode::prelude;
 
 namespace {
     std::unordered_map<int, GauntletMetadata> s_metadata;
+
+    cocos2d::ccColor3B readColor(
+        matjson::Value const& value,
+        cocos2d::ccColor3B fallback
+    ) {
+        if (!value.isArray() || value.size() != 3)
+            return fallback;
+
+        auto r = value[0].asInt().unwrapOr(fallback.r);
+        auto g = value[1].asInt().unwrapOr(fallback.g);
+        auto b = value[2].asInt().unwrapOr(fallback.b);
+
+        return {
+            static_cast<GLubyte>(std::clamp(r, 0, 255)),
+            static_cast<GLubyte>(std::clamp(g, 0, 255)),
+            static_cast<GLubyte>(std::clamp(b, 0, 255))
+        };
+    }
 }
 
 void GauntletMetadataManager::load() {
@@ -31,13 +50,35 @@ void GauntletMetadataManager::load() {
             int type = std::stoi(key);
 
             GauntletMetadata metadata;
+
             metadata.name = value["name"].asString()
                 .unwrapOr("Unknown Gauntlet");
+
             metadata.sprite = value["sprite"].asString()
                 .unwrapOr("");
 
             metadata.frameName =
                 "extended_gauntlet_" + std::to_string(type) + ".png";
+
+            if (value.contains("backgroundColor")) {
+                metadata.backgroundColor = readColor(
+                    value["backgroundColor"], {255, 255, 255}
+                );
+                metadata.hasBackgroundColor = true;
+            }
+
+            if (value.contains("labelColor")) {
+                metadata.labelColor = readColor(
+                    value["labelColor"], {255, 255, 255}
+                );
+                metadata.hasLabelColor = true;
+            }
+
+            metadata.scale = std::clamp(
+                value["scale"].asDouble().unwrapOr(1.0),
+                0.05,
+                3.0
+            );
 
             s_metadata[type] = metadata;
 
