@@ -10,6 +10,8 @@ class $modify(ExtendedGauntletNode, GauntletNode) {
     static std::string nameForType(GauntletType type) {
         int id = static_cast<int>(type);
 
+        log::info("GauntletNode::nameForType called with type {}", id);
+
         auto name = GauntletMetadataManager::getName(id);
 
         if (!name.empty())
