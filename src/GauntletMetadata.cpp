@@ -1,5 +1,6 @@
 
 #include "GauntletMetadata.hpp"
+#include <algorithm>
 
 using namespace geode::prelude;
 
