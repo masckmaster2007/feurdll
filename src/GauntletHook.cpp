@@ -26,35 +26,76 @@ class $modify(ExtendedGauntletNode, GauntletNode) {
             : frame;
     }
 
+   
     void generateNode() {
         GauntletNode::generateNode();
 
-        // The type ID is stored on the gauntlet object.
         if (!m_gauntlet)
             return;
 
         int type = static_cast<int>(m_gauntlet->m_packID);
 
         auto metadata = GauntletMetadataManager::get(type);
-        if (!metadata || !metadata->hasBackgroundColor)
+        if (!metadata)
             return;
 
-        m_backgroundColor = metadata->backgroundColor;
+        // Fit custom icon and its shadow to vanilla gauntlet dimensions.
+        if (m_gauntletInfoNode) {
+            auto children = m_gauntletInfoNode->getChildren();
 
-        // The button background is a direct child with z-order -1.
-        auto children = this->getChildren();
-        if (!children)
-            return;
+            if (children) {
+                for (unsigned int i = 0; i < children->count(); ++i) {
+                    auto child = children->objectAtIndex(i);
 
-        for (unsigned int i = 0; i < children->count(); ++i) {
-            auto child = children->objectAtIndex(i);
+                    auto sprite = typeinfo_cast<CCSprite*>(child);
+                    if (!sprite)
+                        continue;
 
-            auto background =
-                typeinfo_cast<cocos2d::extension::CCScale9Sprite*>(child);
+                    auto id = sprite->getID();
 
-            if (background) {
-                background->setColor(metadata->backgroundColor);
-                break;
+                    if (id != "gauntlet-sprite" &&
+                        id != "gauntlet-shadow-sprite")
+                        continue;
+
+                    auto size = sprite->getContentSize();
+
+                    if (size.width <= 0 || size.height <= 0)
+                        continue;
+
+                    constexpr float VANILLA_WIDTH = 65.0f;
+                    constexpr float VANILLA_HEIGHT = 89.5f;
+
+                    float fitScale = std::min(
+                        VANILLA_WIDTH / size.width,
+                        VANILLA_HEIGHT / size.height
+                    );
+
+                    float customScale = metadata->scale > 0.0f
+                        ? metadata->scale
+                        : 1.0f;
+
+                    sprite->setScale(fitScale * customScale);
+                }
+            }
+        }
+
+        // Apply custom card background color.
+        if (metadata->hasBackgroundColor) {
+            m_backgroundColor = metadata->backgroundColor;
+
+            auto children = this->getChildren();
+
+            if (children) {
+                for (unsigned int i = 0; i < children->count(); ++i) {
+                    auto background = typeinfo_cast<
+                        cocos2d::extension::CCScale9Sprite*
+                    >(children->objectAtIndex(i));
+
+                    if (background) {
+                        background->setColor(metadata->backgroundColor);
+                        break;
+                    }
+                }
             }
         }
     }
