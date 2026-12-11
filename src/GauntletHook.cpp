@@ -1,31 +1,41 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/GauntletNode.hpp>
-
+#include <Geode/modify/CCScale9Sprite.hpp>
 #include "GauntletMetadata.hpp"
 
 using namespace geode::prelude;
 
 class $modify(ExtendedGauntletNode, GauntletNode) {
-
     static std::string nameForType(GauntletType type) {
-        int id = static_cast<int>(type);
+        auto name = GauntletMetadataManager::getName(
+            static_cast<int>(type)
+        );
 
-        auto name = GauntletMetadataManager::getName(id);
-
-        if (!name.empty())
-            return name;
-
-        return GauntletNode::nameForType(type);
+        return name.empty()
+            ? GauntletNode::nameForType(type)
+            : name;
     }
 
     static std::string frameForType(GauntletType type) {
-        int id = static_cast<int>(type);
+        auto frame = GauntletMetadataManager::getSprite(
+            static_cast<int>(type)
+        );
 
-        auto frame = GauntletMetadataManager::getSprite(id);
+        return frame.empty()
+            ? GauntletNode::frameForType(type)
+            : frame;
+    }
 
-        if (!frame.empty())
-            return frame;
+    void generateNode() {
+        GauntletNode::generateNode();
 
-        return GauntletNode::frameForType(type);
+        auto metadata = GauntletMetadataManager::get(
+            static_cast<int>(m_packID)
+        );
+
+        if (!metadata || !metadata->hasBackgroundColor)
+            return;
+
+        m_backgroundColor = metadata->backgroundColor;
     }
 };
