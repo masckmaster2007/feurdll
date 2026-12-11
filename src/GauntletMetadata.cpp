@@ -19,9 +19,9 @@ namespace {
         auto b = value[2].asInt().unwrapOr(fallback.b);
 
         return {
-            static_cast<GLubyte>(std::clamp(r, 0, 255)),
-            static_cast<GLubyte>(std::clamp(g, 0, 255)),
-            static_cast<GLubyte>(std::clamp(b, 0, 255))
+            static_cast<GLubyte>(std::clamp<long>(r, 0, 255)),
+            static_cast<GLubyte>(std::clamp<long>(g, 0, 255)),
+            static_cast<GLubyte>(std::clamp<long>(b, 0, 255))
         };
     }
 }
